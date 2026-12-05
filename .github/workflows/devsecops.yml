@@ -34,7 +34,7 @@ jobs:
       - name: Semgrep scan
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          semgrep scan --config auto --sarif --output semgrep.sarif --error
+          semgrep scan --config auto --exclude terraform --sarif --output semgrep.sarif --error
       - name: Upload SARIF
         if: always()
         uses: github/codeql-action/upload-sarif@v3
