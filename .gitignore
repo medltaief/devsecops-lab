@@ -1,0 +1,9 @@
+lab_key
+lab_key.pub
+github_key
+*.pem
+*.tfstate
+*.tfstate.backup
+.terraform/
+*.csv
+__pycache__/
