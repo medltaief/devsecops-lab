@@ -34,7 +34,7 @@ jobs:
       - name: Semgrep scan
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          semgrep scan --config auto --exclude terraform --sarif --output semgrep.sarif --error
+          semgrep scan --config auto --exclude terraform --sarif-output=semgrep.sarif --error
       - name: Upload SARIF
         if: always()
         uses: github/codeql-action/upload-sarif@v3
@@ -53,7 +53,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Trivy scan des dependances
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.35.0
         with:
           scan-type: fs
           scan-ref: app/
@@ -95,7 +95,7 @@ jobs:
         run: docker build -t devsecops-app:${{ github.sha }} .
 
       - name: Trivy rapport SARIF
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.35.0
         with:
           image-ref: devsecops-app:${{ github.sha }}
           format: sarif
@@ -108,7 +108,7 @@ jobs:
           category: trivy-image
 
       - name: Trivy rapport texte
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.35.0
         with:
           image-ref: devsecops-app:${{ github.sha }}
           format: table
@@ -123,7 +123,7 @@ jobs:
             trivy-image.txt
 
       - name: Security Gate (CRITICAL = echec)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.35.0
         with:
           image-ref: devsecops-app:${{ github.sha }}
           severity: CRITICAL
