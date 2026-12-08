@@ -130,3 +130,28 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
           format: table
+
+  # 8. Demonstration : utilisation d'un secret sans l'exposer
+  secrets-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Utiliser un secret de depot
+        env:
+          DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
+        run: |
+          echo "Longueur du secret : ${#DEMO_SECRET}"
+          echo "Valeur affichee dans le log : $DEMO_SECRET"
+
+  # 9. Demonstration : environnement protege (approbation manuelle)
+  deploy-demo:
+    runs-on: ubuntu-latest
+    needs: secrets-demo
+    if: github.event_name == 'push'
+    environment: production
+    steps:
+      - name: Utiliser un secret d'environnement
+        env:
+          PROD_SECRET: ${{ secrets.PROD_SECRET }}
+        run: |
+          echo "Deploiement autorise apres approbation"
+          echo "Longueur du secret : ${#PROD_SECRET}"
